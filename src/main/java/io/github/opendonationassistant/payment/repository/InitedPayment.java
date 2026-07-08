@@ -67,7 +67,7 @@ public class InitedPayment extends Payment {
               updatedData.nickname(),
               wordFilter.filter(updatedData.nickname()),
               updatedData.message(),
-              updatedData.nickname(),
+              wordFilter.filter(updatedData.message()),
               updatedData.recipientId(),
               payment.amount(),
               payment.attachments(),
