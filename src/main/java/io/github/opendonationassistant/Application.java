@@ -10,7 +10,16 @@ import io.swagger.v3.oas.annotations.*;
 import io.swagger.v3.oas.annotations.info.*;
 import jakarta.inject.Singleton;
 
-@OpenAPIDefinition(info = @Info(title = "oda-payment-service"))
+@OpenAPIDefinition(
+  info = @Info(
+    title = "oda-payment-service",
+    version = "0.5.0",
+    license = @License(
+      name = "AGPL-3.0",
+      url = "https://www.gnu.org/licenses/agpl-3.0.en.html"
+    )
+  )
+)
 public class Application {
 
   @ContextConfigurer
