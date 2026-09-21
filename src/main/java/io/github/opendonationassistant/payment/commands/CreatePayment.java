@@ -8,6 +8,7 @@ import io.github.opendonationassistant.integration.ActionsService;
 import io.github.opendonationassistant.integration.MediaService;
 import io.github.opendonationassistant.integration.MediaService.LinkPaymentCommand;
 import io.github.opendonationassistant.integration.MediaService.LinkPaymentResponse;
+import io.github.opendonationassistant.payment.metrics.PaymentMetrics;
 import io.github.opendonationassistant.payment.repository.Payment;
 import io.github.opendonationassistant.payment.repository.PaymentData;
 import io.github.opendonationassistant.payment.repository.PaymentRepository;
@@ -34,18 +35,21 @@ public class CreatePayment {
   private final PaymentRepository payments;
   private final MediaService mediaService;
   private final ActionsService actionsService;
+  private final PaymentMetrics metrics;
 
   @Inject
   public CreatePayment(
     AbstractGatewayRepository gateways,
     PaymentRepository payments,
     MediaService mediaService,
-    ActionsService actionsService
+    ActionsService actionsService,
+    PaymentMetrics metrics
   ) {
     this.gateways = gateways;
     this.payments = payments;
     this.mediaService = mediaService;
     this.actionsService = actionsService;
+    this.metrics = metrics;
   }
 
   @Put("/payments/commands/create")
@@ -138,6 +142,7 @@ public class CreatePayment {
           )
         );
         payment.save();
+        metrics.paymentCreated(result.gateway());
         if ("fake".equals(result.gateway())) {
           return payment
             .complete(gateways)

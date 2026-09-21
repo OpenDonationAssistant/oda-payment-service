@@ -2,6 +2,7 @@ package io.github.opendonationassistant.payment.commands;
 
 import io.github.opendonationassistant.commons.ToString;
 import io.github.opendonationassistant.gateway.AbstractGatewayRepository;
+import io.github.opendonationassistant.payment.metrics.PaymentMetrics;
 import io.github.opendonationassistant.payment.repository.PaymentRepository;
 import io.micronaut.http.MediaType;
 import io.micronaut.http.annotation.Body;
@@ -25,14 +26,17 @@ public class YooMoneyNotification {
   private Logger log = LoggerFactory.getLogger(YooMoneyNotification.class);
   private AbstractGatewayRepository gateways;
   private PaymentRepository payments;
+  private PaymentMetrics metrics;
 
   @Inject
   public YooMoneyNotification(
     AbstractGatewayRepository gateways,
-    PaymentRepository payments
+    PaymentRepository payments,
+    PaymentMetrics metrics
   ) {
     this.gateways = gateways;
     this.payments = payments;
+    this.metrics = metrics;
   }
 
   @Post(
@@ -46,6 +50,7 @@ public class YooMoneyNotification {
     MDC.put("context", ToString.asJson(Map.of("event", event)));
     log.info("YooMoney Payment Event");
 
+    metrics.paymentNotificationReceived("yoomoney");
     Optional.ofNullable(event.get("label"))
       .flatMap(paymentId -> {
         return payments.getById((String) paymentId);

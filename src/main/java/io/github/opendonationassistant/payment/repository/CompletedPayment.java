@@ -1,6 +1,7 @@
 package io.github.opendonationassistant.payment.repository;
 
 import io.github.opendonationassistant.events.payments.PaymentFacade;
+import io.github.opendonationassistant.payment.metrics.PaymentMetrics;
 import io.github.opendonationassistant.wordblacklist.WordFilterRepository;
 import io.micronaut.serde.annotation.Serdeable;
 
@@ -11,8 +12,9 @@ public class CompletedPayment extends Payment {
     PaymentData data,
     PaymentDataRepository dataRepository,
     PaymentFacade facade,
-    WordFilterRepository wordFilterRepository
+    WordFilterRepository wordFilterRepository,
+    PaymentMetrics metrics
   ) {
-    super(data, dataRepository, facade, wordFilterRepository);
+    super(data, dataRepository, facade, wordFilterRepository, metrics);
   }
 }

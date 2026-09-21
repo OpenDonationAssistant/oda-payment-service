@@ -2,6 +2,7 @@ package io.github.opendonationassistant.payment.commands;
 
 import io.github.opendonationassistant.commons.ToString;
 import io.github.opendonationassistant.gateway.AbstractGatewayRepository;
+import io.github.opendonationassistant.payment.metrics.PaymentMetrics;
 import io.github.opendonationassistant.payment.repository.PaymentRepository;
 import io.micronaut.http.MediaType;
 import io.micronaut.http.annotation.Controller;
@@ -25,14 +26,17 @@ public class RobokassaNotification {
 
   private PaymentRepository payments;
   private AbstractGatewayRepository gateways;
+  private PaymentMetrics metrics;
 
   @Inject
   public RobokassaNotification(
     PaymentRepository payments,
-    AbstractGatewayRepository gateways
+    AbstractGatewayRepository gateways,
+    PaymentMetrics metrics
   ) {
     this.payments = payments;
     this.gateways = gateways;
+    this.metrics = metrics;
   }
 
   @Get(value = "/notification/robokassa", produces = MediaType.TEXT_PLAIN)
@@ -53,6 +57,7 @@ public class RobokassaNotification {
     log.info("Robokassa Payment Event");
     MDC.clear();
 
+    metrics.paymentNotificationReceived("robokassa");
     payments.getById(id).ifPresent(payment -> payment.complete(gateways).join());
     return "OK%s".formatted(invoice);
   }

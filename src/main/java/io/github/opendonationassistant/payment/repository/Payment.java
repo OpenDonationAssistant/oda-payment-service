@@ -2,6 +2,7 @@ package io.github.opendonationassistant.payment.repository;
 
 import io.github.opendonationassistant.events.payments.PaymentFacade;
 import io.github.opendonationassistant.gateway.AbstractGatewayRepository;
+import io.github.opendonationassistant.payment.metrics.PaymentMetrics;
 import io.github.opendonationassistant.wordblacklist.WordFilterRepository;
 import io.micronaut.serde.annotation.Serdeable;
 import java.util.concurrent.CompletableFuture;
@@ -13,17 +14,20 @@ public class Payment {
   protected PaymentDataRepository dataRepository;
   protected PaymentFacade facade;
   protected WordFilterRepository wordFilterRepository;
+  protected PaymentMetrics metrics;
 
   public Payment(
     PaymentData data,
     PaymentDataRepository dataRepository,
     PaymentFacade facade,
-    WordFilterRepository wordFilterRepository
+    WordFilterRepository wordFilterRepository,
+    PaymentMetrics metrics
   ) {
     this.data = data;
     this.dataRepository = dataRepository;
     this.facade = facade;
     this.wordFilterRepository = wordFilterRepository;
+    this.metrics = metrics;
   }
 
   public void save() {

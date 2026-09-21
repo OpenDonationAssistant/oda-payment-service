@@ -2,6 +2,7 @@ package io.github.opendonationassistant.payment.repository;
 
 import io.github.opendonationassistant.events.payments.PaymentFacade;
 import io.github.opendonationassistant.integration.MediaService;
+import io.github.opendonationassistant.payment.metrics.PaymentMetrics;
 import io.github.opendonationassistant.wordblacklist.WordFilterRepository;
 import jakarta.inject.Inject;
 import jakarta.inject.Singleton;
@@ -14,17 +15,20 @@ public class PaymentRepository {
   private final PaymentDataRepository dataRepository;
   private final PaymentFacade facade;
   private final WordFilterRepository wordFilterRepository;
+  private final PaymentMetrics metrics;
 
   @Inject
   public PaymentRepository(
     PaymentDataRepository dataRepository,
     PaymentFacade facade,
     WordFilterRepository wordFilterRepository,
-    MediaService mediaService
+    MediaService mediaService,
+    PaymentMetrics metrics
   ) {
     this.dataRepository = dataRepository;
     this.facade = facade;
     this.wordFilterRepository = wordFilterRepository;
+    this.metrics = metrics;
   }
 
   public Optional<Payment> getById(String id) {
@@ -55,14 +59,16 @@ public class PaymentRepository {
         data,
         dataRepository,
         facade,
-        wordFilterRepository
+        wordFilterRepository,
+        metrics
       );
     } else {
       return new InitedPayment(
         data,
         dataRepository,
         facade,
-        wordFilterRepository
+        wordFilterRepository,
+        metrics
       );
     }
   }

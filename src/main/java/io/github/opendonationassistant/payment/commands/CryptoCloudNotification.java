@@ -2,6 +2,7 @@ package io.github.opendonationassistant.payment.commands;
 
 import io.github.opendonationassistant.commons.logging.ODALogger;
 import io.github.opendonationassistant.gateway.AbstractGatewayRepository;
+import io.github.opendonationassistant.payment.metrics.PaymentMetrics;
 import io.github.opendonationassistant.payment.repository.PaymentRepository;
 import io.micronaut.http.MediaType;
 import io.micronaut.http.annotation.Consumes;
@@ -23,14 +24,17 @@ public class CryptoCloudNotification {
 
   private final PaymentRepository payments;
   private final AbstractGatewayRepository gateways;
+  private final PaymentMetrics metrics;
 
   @Inject
   public CryptoCloudNotification(
     PaymentRepository payments,
-    AbstractGatewayRepository gateways
+    AbstractGatewayRepository gateways,
+    PaymentMetrics metrics
   ) {
     this.payments = payments;
     this.gateways = gateways;
+    this.metrics = metrics;
   }
 
   @Get("/notification/cryptocloud")
@@ -53,6 +57,7 @@ public class CryptoCloudNotification {
       return;
     }
 
+    metrics.paymentNotificationReceived("cryptocloud");
     payments
       .getByGatewayId("INV-%s".formatted(invoice_id))
       .ifPresent(payment -> payment.complete(gateways).join());

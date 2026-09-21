@@ -6,6 +6,7 @@ import io.github.opendonationassistant.events.payments.PaymentFacade;
 import io.github.opendonationassistant.gateway.AbstractGatewayRepository;
 import io.github.opendonationassistant.integration.MediaService;
 import io.github.opendonationassistant.integration.MediaService.LinkPaymentCommand;
+import io.github.opendonationassistant.payment.metrics.PaymentMetrics;
 import io.github.opendonationassistant.wordblacklist.WordFilter;
 import io.github.opendonationassistant.wordblacklist.WordFilterRepository;
 import io.micronaut.serde.annotation.Serdeable;
@@ -23,9 +24,10 @@ public class InitedPayment extends Payment {
     PaymentData data,
     PaymentDataRepository dataRepository,
     PaymentFacade facade,
-    WordFilterRepository wordFilterRepository
+    WordFilterRepository wordFilterRepository,
+    PaymentMetrics metrics
   ) {
-    super(data, dataRepository, facade, wordFilterRepository);
+    super(data, dataRepository, facade, wordFilterRepository, metrics);
   }
 
   public CompletableFuture<Payment> complete(AbstractGatewayRepository gateways) {
@@ -101,9 +103,15 @@ public class InitedPayment extends Payment {
               updatedData,
               this.dataRepository,
               this.facade,
-              this.wordFilterRepository
+              this.wordFilterRepository,
+              this.metrics
             );
             completed.save();
+            if ("completed".equals(result)) {
+              metrics.paymentCompleted(payment.gateway());
+            } else {
+              metrics.paymentFailed(payment.gateway());
+            }
             return completed;
           });
       });
