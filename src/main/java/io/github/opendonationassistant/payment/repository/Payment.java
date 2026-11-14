@@ -46,25 +46,11 @@ public class Payment {
     return this.data;
   }
 
-  public static enum Status {
-    COMPLETED("completed"),
-    INITED("inited");
+  public PaymentStatus status() {
+    return PaymentStatus.from(this.data.status());
+  }
 
-    private String value;
-
-    private Status(String value) {
-      this.value = value;
-    }
-
-    public String value() {
-      return this.value;
-    }
-
-    public static Status from(String value) {
-      return switch (value) {
-        case "completed" -> COMPLETED;
-        default -> INITED;
-      };
-    }
+  public PaymentState state() {
+    return PaymentState.from(this.data);
   }
 }

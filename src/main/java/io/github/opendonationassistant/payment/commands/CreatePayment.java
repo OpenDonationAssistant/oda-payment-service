@@ -12,6 +12,7 @@ import io.github.opendonationassistant.payment.metrics.PaymentMetrics;
 import io.github.opendonationassistant.payment.repository.Payment;
 import io.github.opendonationassistant.payment.repository.PaymentData;
 import io.github.opendonationassistant.payment.repository.PaymentRepository;
+import io.github.opendonationassistant.payment.repository.PaymentStatus;
 import io.micronaut.http.annotation.Body;
 import io.micronaut.http.annotation.Controller;
 import io.micronaut.http.annotation.Put;
@@ -135,7 +136,7 @@ public class CreatePayment {
             command.goal(),
             null,
             Instant.now(),
-            Payment.Status.INITED.value(),
+            PaymentStatus.INITED.value(),
             command.attachments(),
             actions,
             auction.orElse(null)

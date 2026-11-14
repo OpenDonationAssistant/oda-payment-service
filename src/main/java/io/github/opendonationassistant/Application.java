@@ -1,10 +1,12 @@
 package io.github.opendonationassistant;
 
-import io.github.opendonationassistant.rabbit.RabbitConfiguration;
+import io.github.opendonationassistant.rabbit.AMQPConfiguration;
+import io.github.opendonationassistant.rabbit.Exchange;
 import io.micronaut.context.ApplicationContextBuilder;
 import io.micronaut.context.ApplicationContextConfigurer;
 import io.micronaut.context.annotation.ContextConfigurer;
 import io.micronaut.rabbitmq.connect.ChannelInitializer;
+import java.util.List;
 import io.micronaut.runtime.Micronaut;
 import io.swagger.v3.oas.annotations.*;
 import io.swagger.v3.oas.annotations.info.*;
@@ -38,6 +40,6 @@ public class Application {
 
   @Singleton
   public ChannelInitializer rabbitConfiguration() {
-    return new RabbitConfiguration();
+    return new AMQPConfiguration(List.of(new Exchange(Exchange.PAYMENTS)));
   }
 }
