@@ -21,6 +21,7 @@ micronaut:
   caches:
     jwks:
       expire-after-write: 240h
+  http.client.address-resolver-group-name: cached-dns
   http.services.yoomoney.url: https://api.yookassa.ru
   http.services.cryptocloud.url: https://api.cryptocloud.plus
   http.services.media.url: http://media-service/

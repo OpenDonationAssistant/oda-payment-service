@@ -10,11 +10,22 @@ import io.micronaut.http.annotation.Header;
 import io.micronaut.http.annotation.PathVariable;
 import io.micronaut.http.annotation.Post;
 import io.micronaut.http.client.annotation.Client;
+import io.micronaut.http.client.exceptions.HttpClientException;
+import io.micronaut.http.client.exceptions.HttpClientResponseException;
+import io.micronaut.retry.annotation.Retryable;
 import io.micronaut.serde.annotation.Serdeable;
 import java.util.concurrent.CompletableFuture;
 
 @Client(id = "yoomoney")
 @Header(name = CONTENT_TYPE, value = "application/json")
+@Retryable(
+  attempts = "2",
+  delay = "300ms",
+  multiplier = "2.0",
+  maxDelay = "2s",
+  includes = HttpClientException.class,
+  excludes = HttpClientResponseException.class
+)
 public interface YooKassaClient {
 
   @Post("/v3/payments")
