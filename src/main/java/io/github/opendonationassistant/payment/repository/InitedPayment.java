@@ -82,8 +82,8 @@ public class InitedPayment extends Payment {
                   new PaymentEvent.ActionRequest(
                     action.id(),
                     action.actionId(),
-                    action.amount(),
-                    action.parameters()
+                    action.amount() == null ? 0 : action.amount(),
+                    action.parameters() == null ? Map.of() : action.parameters()
                   )
                 )
                 .toList(),
@@ -92,7 +92,7 @@ public class InitedPayment extends Payment {
                   new PaymentEvent.Vote(
                     auction.id(),
                     auction.item(),
-                    auction.isNew()
+                    Boolean.TRUE.equals(auction.isNew())
                   )
                 )
                 .orElse(null)
