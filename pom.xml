@@ -13,7 +13,7 @@
   </parent>
 
   <properties>
-    <oda.version>0.12.251</oda.version>
+    <oda.version>0.12.254</oda.version>
     <packaging>jar</packaging>
     <jdk.version>25</jdk.version>
     <release.version>25</release.version>
